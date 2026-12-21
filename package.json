@@ -7,7 +7,8 @@
   "scripts": {
     "dev": "wrangler dev",
     "check": "wrangler deploy --dry-run",
-    "test": "node --test test/redirect.test.mjs test/countdown.test.mjs test/layout.test.mjs test/ignore-files.test.mjs"
+    "test": "node --test test/redirect.test.mjs test/countdown.test.mjs test/layout.test.mjs test/ignore-files.test.mjs",
+    "prune": "node scripts/prune-deployments.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.152.0"
