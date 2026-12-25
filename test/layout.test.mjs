@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const css = readFileSync(new URL("../style.css", import.meta.url), "utf8");
+const scriptJs = readFileSync(new URL("../script.js", import.meta.url), "utf8");
 
 // Guards the 0.2.2 eyebrow contract: the date reads as a quiet caption above the
 // headline on every viewport, with one shared rule set instead of a mobile/desktop
@@ -66,15 +67,15 @@ describe("eyebrow styling", () => {
 
 describe("cache-busting", () => {
   it("references bumped style.css, script.js, and version-tag assets", () => {
-    assert.match(html, /style\.css\?v=14/, "style.css query not bumped");
-    assert.match(html, /script\.js\?v=18/, "script.js query not bumped");
+    assert.match(html, /style\.css\?v=15/, "style.css query not bumped");
+    assert.match(html, /script\.js\?v=19/, "script.js query not bumped");
     assert.match(html, /version-tag\.css\?v=2/, "version-tag.css query missing");
     assert.match(html, /version-tag\.js\?v=2/, "version-tag.js query missing");
   });
 
-  it("carries no stale pre-0.2.7 query strings", () => {
-    assert.doesNotMatch(html, /style\.css\?v=1[123]/);
-    assert.doesNotMatch(html, /script\.js\?v=(1[3-7])/);
+  it("carries no stale pre-0.2.8 query strings", () => {
+    assert.doesNotMatch(html, /style\.css\?v=1[1-4]/);
+    assert.doesNotMatch(html, /script\.js\?v=(1[3-8])/);
     assert.doesNotMatch(html, /version-tag\.css\?v=1(?:["'\s]|$)/);
   });
 });
@@ -117,11 +118,18 @@ describe("self-hosted fonts", () => {
     );
   });
 
-  it("declares self-hosted Fraunces + Jost @font-face in style.css", () => {
+  it("declares self-hosted Fraunces + Jost + Noto Serif SC @font-face in style.css", () => {
     assert.match(css, /fonts\/fraunces-italic-latin\.woff2/);
     assert.match(css, /fonts\/fraunces-normal-latin\.woff2/);
     assert.match(css, /fonts\/jost-latin\.woff2/);
+    assert.match(css, /fonts\/noto-serif-sc-zh\.woff2/);
     assert.match(css, /font-display:\s*swap/);
+  });
+
+  it("has no runtime Google Fonts links in script.js or style.css", () => {
+    assert.doesNotMatch(scriptJs, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
+    assert.doesNotMatch(scriptJs, /ensureNotoSerifSC/);
+    assert.doesNotMatch(css, /url\(["']?https?:\/\//);
   });
 
   it("loads version-tag.css off the critical path", () => {
