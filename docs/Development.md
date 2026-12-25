@@ -73,10 +73,7 @@ per deploy and must not be versioned.
 
 ## Fonts / LCP
 
-Latin UI fonts (Fraunces + Jost) are self-hosted under `fonts/` and declared with `@font-face` in
-`style.css`. `index.html` preloads `fonts/fraunces-italic-latin.woff2` because `#headline` is the
-primary LCP node. Noto Serif SC is still loaded from Google Fonts, but only when the page language
-is Chinese (`script.js` → `ensureNotoSerifSC()`).
+Latin UI fonts (Fraunces + Jost) and a subsetted variable `Noto Serif SC` (`400..700`, 71 Chinese glyphs including `zh-CN` `toLocaleDateString` characters, `fonts/noto-serif-sc-zh.woff2`) are all self-hosted under `fonts/` and declared with `@font-face` in `style.css`. Zero third-party font requests are made at runtime. `index.html` preloads `fonts/fraunces-italic-latin.woff2` because `#headline` is the primary LCP node; `unicode-range` keeps the Chinese subset unloaded on EN/NL/ES pages. If Chinese copy in `script.js` or `index.html` gains new characters, regenerate `fonts/noto-serif-sc-zh.woff2` (under a new filename to respect immutable `/fonts/*` caching) and update its `unicode-range` in `style.css`.
 
 ## Countdown logic
 `countdown.js` is the single source of the Christmas rollover. `getChristmasTarget(now)` returns

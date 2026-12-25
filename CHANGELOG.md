@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## 0.2.8
+
+- **Fonts:** Self-host a subsetted variable `Noto Serif SC` (`400..700`, 71 `zh` glyphs, ~24 KiB) in `fonts/noto-serif-sc-zh.woff2` with `unicode-range` gating in `style.css`. Removes the last runtime `fonts.googleapis.com` link from `script.js` (zero third-party font requests; EN/NL/ES visitors still skip downloading the CJK subset). Added `fonts/OFL-NotoSerifSC.txt` and updated `NOTICE`.
+- **Dev environment:** Add `.agents/environment.json` (`npm ci --no-audit --no-fund`) for repeatable cloud/remote setup and exclude `.agents` from public static asset uploads in `.assetsignore`.
+- `style.css?v=15`, `script.js?v=19`.
+
 ## 0.2.7
 
 - **TTFB:** `almost-xmas.soholocal.nl` and `xmas.soholocal.nl` both serve the countdown (same Worker). The inter-host 301 is removed so document TTFB is a single edge fetch on either hostname; HTML/sitemap canonical URLs stay on `xmas.soholocal.nl`.

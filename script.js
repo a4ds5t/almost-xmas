@@ -1,9 +1,7 @@
 // Texts per language
-const APP_VERSION = "0.2.7";
+const APP_VERSION = "0.2.8";
 const CHANGELOG_URL = "https://github.com/a4ds5t/almost-xmas/blob/main/CHANGELOG.md";
 const APP_BUILD_ISO = typeof BUILD_TIMESTAMP_ISO !== "undefined" ? BUILD_TIMESTAMP_ISO : null;
-const NOTO_SERIF_SC_HREF =
-  "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap";
 
 var TEXT = {
   nl: {
@@ -89,19 +87,6 @@ function detectLanguage() {
 
 var lang = detectLanguage();
 var versionTagHandle = null;
-
-// Noto Serif SC is only painted for zh. Keep it out of the default render-blocking
-// Google Fonts link and inject the stylesheet the first time Chinese is active.
-function ensureNotoSerifSC() {
-  if (document.getElementById("fonts-noto-sc")) return;
-  var link = document.createElement("link");
-  link.id = "fonts-noto-sc";
-  link.rel = "stylesheet";
-  link.href = NOTO_SERIF_SC_HREF;
-  document.head.appendChild(link);
-}
-
-if (lang === "zh") ensureNotoSerifSC();
 
 function versionTagStrings(t) {
   return {
@@ -205,7 +190,6 @@ function markLanguage() {
 // Switch without reloading, but keep the address bar on the shareable ?lang= link
 function setLanguage(code) {
   lang = code;
-  if (code === "zh") ensureNotoSerifSC();
   try {
     localStorage.setItem("lang", code);
   } catch (e) {}
